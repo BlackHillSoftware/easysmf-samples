@@ -4,7 +4,6 @@ import java.io.*;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
-import java.util.stream.Collectors;
 import com.blackhillsoftware.smf.*;
 import com.blackhillsoftware.smf.smf30.Smf30Record;
 
@@ -217,7 +216,7 @@ public class CpuByProgramName
 	                				.<Map.Entry<String, CpuStats>>comparingDouble(entry -> entry.getValue().totalCpuTime())
 	                				.reversed()
 	                				.thenComparing(Map.Entry.comparingByKey()))
-	                		.collect(Collectors.toList());
+	                		.toList();
 	                	
 	                	int printedCount = Math.min(TOP_LIMIT, sortedPrograms.size());
 	                	for (int i = 0; i < printedCount; i++)
@@ -239,7 +238,7 @@ public class CpuByProgramName
 	                	{
 	                		CpuStats other = CpuStats.sum(sortedPrograms.subList(TOP_LIMIT, sortedPrograms.size()).stream()
 	                				.map(Map.Entry::getValue)
-	                				.collect(Collectors.toList()));
+	                				.toList());
 	                        System.out.format("%-19s %-12s %-20s %14s %14.2f %14s %14.2f%n", 
 	                        		grouping.periodHeading(time),
 	                        		systemEntry.getKey(),
@@ -350,32 +349,22 @@ public class CpuByProgramName
 	
 	    LocalDateTime bucketStart(LocalDateTime smfDateTime)
 	    {
-	        switch (this)
+	        return switch (this)
 	        {
-	            case MONTH:
-	                return LocalDateTime.of(YearMonth.from(smfDateTime).atDay(1), LocalTime.MIDNIGHT);
-	            case DAY:
-	                return smfDateTime.truncatedTo(ChronoUnit.DAYS);
-	            case HOUR:
-	                return smfDateTime.truncatedTo(ChronoUnit.HOURS);
-	            default:
-	                throw new IllegalStateException();
-	        }
+	            case MONTH -> LocalDateTime.of(YearMonth.from(smfDateTime).atDay(1), LocalTime.MIDNIGHT);
+	            case DAY -> smfDateTime.truncatedTo(ChronoUnit.DAYS);
+	            case HOUR -> smfDateTime.truncatedTo(ChronoUnit.HOURS);
+	        };
 	    }
 	
 	    String periodHeading(LocalDateTime bucketStart)
 	    {
-	        switch (this)
+	        return switch (this)
 	        {
-	            case MONTH:
-	                return YearMonth.from(bucketStart).toString();
-	            case DAY:
-	                return bucketStart.toLocalDate().toString();
-	            case HOUR:
-	                return bucketStart.toString().replace('T', ' ');
-	            default:
-	                throw new IllegalStateException();
-	        }
+	            case MONTH -> YearMonth.from(bucketStart).toString();
+	            case DAY -> bucketStart.toLocalDate().toString();
+	            case HOUR -> bucketStart.toString().replace('T', ' ');
+	        };
 	    }
 	}
 

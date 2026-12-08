@@ -124,51 +124,14 @@ public class ZertCertificatesByJobname
 
 	/**
 	 * Key used to group SMF records by system and jobname.
-     * A record can be used in Java 17+ for simpler code.
 	 */
-	private static final class GroupKey
+	private record GroupKey(String system, String jobname)
 	{
-		private final String system;
-		private final String jobname;
-
-		GroupKey(String system, String jobname)
-		{
-			this.system = system;
-			this.jobname = jobname;
-		}
-
 		GroupKey(Smf119Record r119)
 		{
 			this(
 				r119.system(),
 				r119.zertDetailCommonSection().smf119scSaJobname());
-		}
-
-		String system()
-		{
-			return system;
-		}
-
-		String jobname()
-		{
-			return jobname;
-		}
-
-		@Override
-		public int hashCode() {
-			return Objects.hash(jobname, system);
-		}
-
-		@Override
-		public boolean equals(Object obj) {
-			if (this == obj)
-				return true;
-			if (obj == null)
-				return false;
-			if (getClass() != obj.getClass())
-				return false;
-			GroupKey other = (GroupKey) obj;
-			return Objects.equals(jobname, other.jobname) && Objects.equals(system, other.system);
 		}
 	}
 } 

@@ -93,19 +93,12 @@ public class FilterRecords
      */
 	private static String applid(Smf110Record r110) 
 	{
-		switch (r110.subType())
-		{	
-			case 0: 
-				return r110.jcProductSection().smfpsprn();
-			case 1: 
-				return r110.mnProductSection().smfmnprn();
-			case 2: 
-			case 3: 
-			case 4: 
-			case 5: 
-				return r110.stProductSection().smfstprn();
-			default: 
-				return "Unknown";
-		}
+		return switch (r110.subType())
+		{
+			case 0 -> r110.jcProductSection().smfpsprn();
+			case 1 -> r110.mnProductSection().smfmnprn();
+			case 2, 3, 4, 5 -> r110.stProductSection().smfstprn();
+			default -> "Unknown";
+		};
 	}   
 }

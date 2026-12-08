@@ -116,7 +116,7 @@ public class PeakR4HAJobs
         // get a sorted list of system names
         List<String> systems = systemHourLAC.keySet().stream()
                 .sorted()
-                .collect(Collectors.toList());
+                .toList();
                 
         for (String system: systems)
         {
