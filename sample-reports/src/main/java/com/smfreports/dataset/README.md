@@ -61,12 +61,12 @@ The following JCL can be used to run the Dataset Activity report.
 // SET SMFDATA=SMF.RECORDS
 //*
 //* EasySMF directory and jar file:
-// SET EZSMFDIR='./java/easysmf-je-3.0.0'
-// SET EZSMFJAR='easysmf-je-3.0.0.jar'
+// SET EZSMFDIR='./java/easysmf-je-3.0.1'
+// SET EZSMFJAR='easysmf-je-3.0.1.jar'
 //*
 //* Sample directory and jar file:
 // SET SAMPLDIR='./java'
-// SET SAMPLJAR='easysmf-je-samples-3.0.0.jar'
+// SET SAMPLJAR='easysmf-je-samples-3.0.1.jar'
 //*
 //* Location of JZOS batch launcher module JVMLDM21:
 // SET JZOSLIB=JZOS.LINKLIBE
