@@ -27,7 +27,7 @@
 @REM
 
 @REM     Directory containing EasySMF, or target\lib subdirectory for Maven build:
-set "EASYSMFLOCATION=C:\path to\easysmf-je-3.0.1"
+set "EASYSMFLOCATION=C:\path to\easysmf-je-3.1.1"
 
 
 @REM     File containing EasySMF Key:
