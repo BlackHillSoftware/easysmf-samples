@@ -11,7 +11,7 @@
 //STDERR    DD SYSOUT=*
 //STDPARM DD *
 SH /usr/lpp/java/J21.0_64/bin/java
- -cp "/home/andrewr/easysmf-je-3.0.1/samples/jar/lib/*"
+ -cp "/home/andrewr/easysmf-je-3.1.1/samples/jar/lib/*"
  /home/andrewr/java/src/SmtSwitch.java
  IFASMF.MYRECS
 //STDENV    DD *,SYMBOLS=JCLONLY

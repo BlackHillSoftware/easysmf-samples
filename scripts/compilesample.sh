@@ -15,7 +15,7 @@
 # were set by the Java installation process.
 #
 
-export EASYSMFLOCATION="/home/<userid>/easysmf-je-3.0.1"
+export EASYSMFLOCATION="/home/<userid>/easysmf-je-3.1.1"
 export TARGET="/home/<userid>/java/target"
 
 javac -cp "$EASYSMFLOCATION/jar/*:$EASYSMFLOCATION/samples/jar/lib/*" -d "$TARGET" "$1"
