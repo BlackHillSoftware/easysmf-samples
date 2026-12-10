@@ -19,6 +19,8 @@ See the [Report Index](REPORTINDEX.md) for a detailed list of sample reports.
 
 ## Building the Samples
 
+The samples require Java 17 or later. The [EasySMF-RTI samples](./easysmf-rti) require Java 21 or later.
+
 The samples are set up to build using [Apache Maven](https://maven.apache.org/). To build the samples:
 
 1. Install Apache Maven

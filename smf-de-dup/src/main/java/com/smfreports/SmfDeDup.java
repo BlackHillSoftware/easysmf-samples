@@ -150,17 +150,14 @@ public class SmfDeDup
         }
         
         @Override
-        public boolean equals(Object obj) {
-            if (this == obj)
-                return true;
-            if (obj == null)
-                return false;
-            if (getClass() != obj.getClass())
-                return false;
-            Digest other = (Digest) obj;
-            return Arrays.equals(this.digest, other.digest);    
+        public boolean equals(Object obj)
+        {
+            return obj instanceof Digest other
+                    && getClass() == other.getClass()
+                    && Arrays.equals(digest, other.digest);
         }
-        
+
+
         private byte[] digest;
         private int hashCode;
         

@@ -107,15 +107,15 @@ public class StorageGroups
                 
                 // write volume details
                 storagegroup.volumes.stream()
-                    .sorted(Comparator.comparing(vol -> vol.volser))
+                    .sorted(Comparator.comparing(VolumeInfo::volser))
                     .forEachOrdered(vol -> {
                         
                         System.out.format("%-8s %,10d %,10d %10.1f %,10d%n", 
-                                vol.volser,
-                                vol.spaceMB,
-                                vol.freeMB,
+                                vol.volser(),
+                                vol.spaceMB(),
+                                vol.freeMB(),
                                 vol.usedPct(),
-                                vol.largestMB);
+                                vol.largestMB());
                         
                     });            
             });
@@ -147,9 +147,9 @@ public class StorageGroups
             
             // also add the information to the storage group totals
             volCount++;
-            spaceMB += volumeInfo.spaceMB;
-            freeMB += volumeInfo.freeMB;
-            largestMB = Math.max(largestMB, volumeInfo.largestMB);
+            spaceMB += volumeInfo.spaceMB();
+            freeMB += volumeInfo.freeMB();
+            largestMB = Math.max(largestMB, volumeInfo.largestMB());
             
             volumes.add(volumeInfo);
         }
@@ -164,26 +164,21 @@ public class StorageGroups
         }
     }
     
-    /**
-     * 
-     * Collect information for a volume
-     *
-     */
-    private static class VolumeInfo
+    private record VolumeInfo(
+            String volser,
+            long spaceMB,
+            long freeMB,
+            long largestMB)
     {
-        String volser;
-        long spaceMB;
-        long freeMB;
-        long largestMB;
-        
-        public VolumeInfo(SmsVolume smsVolumeRecord)
+        VolumeInfo(SmsVolume smsVolumeRecord)
         {
-            volser = smsVolumeRecord.dvlvser();
-            spaceMB = smsVolumeRecord.dvlntcpy();
-            freeMB = smsVolumeRecord.dvlnfree();
-            largestMB = smsVolumeRecord.dvlnlext();
+            this(
+                    smsVolumeRecord.dvlvser(),
+                    smsVolumeRecord.dvlntcpy(),
+                    smsVolumeRecord.dvlnfree(),
+                    smsVolumeRecord.dvlnlext());
         }
-        
+
         /**
          * Calculate the percent used for the volume
          * @return double the percent used

@@ -67,7 +67,7 @@ public class JobsByJclIdDetail
             // filter out entries with only one job name
             .filter(jclIdEntry -> 
                 jclIdEntry.getValue().stream()
-                    .map(job -> job.jobname)
+                    .map(JobDetail::jobname)
                     .distinct()
                     .count() > 1)
             .forEach(jclIdEntry -> 
@@ -78,7 +78,7 @@ public class JobsByJclIdDetail
                     // We will break the list down by job name, so create a map
                     // with the job details for this JCL ID value grouped by job name 
                     Map<String, List<JobDetail>> jobsByName = jclIdEntry.getValue().stream()
-                            .collect(Collectors.groupingBy(JobDetail::getJobname));
+                            .collect(Collectors.groupingBy(JobDetail::jobname));
                             
                     // stream the job name entries
                     jobsByName.entrySet().stream()
@@ -91,12 +91,12 @@ public class JobsByJclIdDetail
                             
                             // print each job details entry, sorted by job time
                             jobNameEntry.getValue().stream()
-                                .sorted(Comparator.comparing(JobDetail::getTime))
+                                .sorted(Comparator.comparing(JobDetail::time))
                                 .forEachOrdered(job -> 
                                     System.out.format("        %-4s %-24s %-8s%n", 
-                                            job.system,
-                                            job.time,
-                                            job.jobnumber
+                                            job.system(),
+                                            job.time(),
+                                            job.jobnumber()
                                             ));
                         });
                 });
@@ -104,39 +104,19 @@ public class JobsByJclIdDetail
         System.out.println("Done");
     }
     
-    /**
-     * Class to collect job detail information 
-     *
-     */
-    private static class JobDetail
+    private record JobDetail(
+            String jobname,
+            String jobnumber,
+            String system,
+            LocalDateTime time)
     {
-        // Extract the details we are interested in
         JobDetail(Smf30Record r30)
         {
-            jobname = r30.identificationSection().smf30jbn();
-            jobnumber = r30.identificationSection().smf30jnm();
-            system = r30.system();
-            time = r30.smfDateTime();
+            this(
+                    r30.identificationSection().smf30jbn(),
+                    r30.identificationSection().smf30jnm(),
+                    r30.system(),
+                    r30.smfDateTime());
         }
-
-        // Most fields here are not encapsulated, just to reduce the amount
-        // of code for you to read. There are methods for the jobname and
-        // time fields because a method name simplifies the syntax of the 
-        // comparing(... and groupingBy(... methods, and seems to be 
-        // required if you want to add another field to the sort with 
-        // thenComparing(...
-        
-        String getJobname() {
-            return jobname;
-        }
-
-        LocalDateTime getTime() {
-            return time;
-        }
-
-        String jobname;
-        String jobnumber;
-        String system;
-        LocalDateTime time;   
     }
 }                                                                                               

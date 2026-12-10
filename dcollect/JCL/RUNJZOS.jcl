@@ -23,7 +23,7 @@
 //* SET CLASS='com.smfreports.dcollect.DeltaDatasets'
 //*
 //* EasySMF directory:
-// SET EZSMFDIR='./easysmf-je-3.0.0'
+// SET EZSMFDIR='./easysmf-je-3.1.1'
 //*
 //* Location of JZOS batch launcher module JVMLDM21:
 // SET JZOSLIB=JZOS.LINKLIBE

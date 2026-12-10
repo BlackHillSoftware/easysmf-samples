@@ -76,58 +76,52 @@ public class PerformanceIndex
         {
 
             // group by System
-            if (!scInfo.system.equals(currentSystem))
+            if (!scInfo.system().equals(currentSystem))
             {
-                System.out.format("%n%s%n", scInfo.system);
-                currentSystem = scInfo.system;
+                System.out.format("%n%s%n", scInfo.system());
+                currentSystem = scInfo.system();
                 currentTime = null;
                 currentImportance = null;
             }
-            if (!scInfo.time.equals(currentTime))
+            if (!scInfo.time().equals(currentTime))
             {
-                System.out.format("%n   %s %s%n", scInfo.time.format(datef),
-                        scInfo.time.format(timef));
-                currentTime = scInfo.time;
+                System.out.format("%n   %s %s%n", scInfo.time().format(datef),
+                        scInfo.time().format(timef));
+                currentTime = scInfo.time();
                 currentImportance = null;
             }
             // Then by importance
-            if (scInfo.importance != currentImportance)
+            if (scInfo.importance() != currentImportance)
             {
-                System.out.format("      Importance: %s%n", scInfo.importance);
-                currentImportance = scInfo.importance;
+                System.out.format("      Importance: %s%n", scInfo.importance());
+                currentImportance = scInfo.importance();
             }
             // detail line
-            System.out.format("         %-8s Period %s %3.1f%n", scInfo.name,
-                    scInfo.period, scInfo.perfIndex);
+            System.out.format("         %-8s Period %s %3.1f%n", scInfo.name(),
+                    scInfo.period(), scInfo.perfIndex());
         }
     }
 
-    /**
-     *
-     * Class to keep information about a service class period
-     *
-     */
-    private static class ServiceClassPeriod
+    private record ServiceClassPeriod(
+            String system,
+            LocalDateTime time,
+            String name,
+            int period,
+            Importance importance,
+            double perfIndex)
     {
-        public ServiceClassPeriod(Smf72Record record,
-                ServiceReportClassPeriodDataSection section)
+        ServiceClassPeriod(Smf72Record record, ServiceReportClassPeriodDataSection section)
         {
-            system = record.system();
-            // round to nearest minute
-            time = record.smfDateTime().plusSeconds(30)
-                    .truncatedTo(ChronoUnit.MINUTES);
-            name = record.workloadManagerControlSection().r723mcnm();
-            period = section.r723cper();
-            importance = section.importance();
-            perfIndex = section.performanceIndex();
+            this(
+                    record.system(),
+                    // Round to the nearest minute.
+                    record.smfDateTime().plusSeconds(30)
+                            .truncatedTo(ChronoUnit.MINUTES),
+                    record.workloadManagerControlSection().r723mcnm(),
+                    section.r723cper(),
+                    section.importance(),
+                    section.performanceIndex());
         }
-
-        String system;
-        LocalDateTime time;
-        String name;
-        int period;
-        Importance importance;
-        double perfIndex;
     }
 
     /**
@@ -144,23 +138,23 @@ public class PerformanceIndex
         // finally by name and period
         public int compare(ServiceClassPeriod s1, ServiceClassPeriod s2)
         {
-            int result = s1.system.compareTo(s2.system);
+            int result = s1.system().compareTo(s2.system());
             if (result != 0)
                 return result;
-            result = s1.time.compareTo(s2.time);
+            result = s1.time().compareTo(s2.time());
             if (result != 0)
                 return result;
-            result = s2.importance.compareTo(s1.importance);
+            result = s2.importance().compareTo(s1.importance());
             if (result != 0)
                 return result;
             // reversed to sort descending
-            result = Double.compare(s2.perfIndex, s1.perfIndex);
+            result = Double.compare(s2.perfIndex(), s1.perfIndex());
             if (result != 0)
                 return result;
-            result = s1.name.compareTo(s2.name);
+            result = s1.name().compareTo(s2.name());
             if (result != 0)
                 return result;
-            result = Integer.compare(s1.period, s2.period);
+            result = Integer.compare(s1.period(), s2.period());
             return result;
         }
     }

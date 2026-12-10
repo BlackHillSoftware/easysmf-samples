@@ -14,7 +14,7 @@ import com.blackhillsoftware.smf.smf70.subtype1.*;
  * 
  * The time period can be specified as month, day, or hour.
  * 
- * The program is designed to be run under Java 11+ using the single file source
+ * The program is designed to be run under Java 17+ using the single file source
  * code feature i.e. without a separate compile step. The list of systems and partitions
  * to include can be changed in the source code if required before running the program.
  */
@@ -313,32 +313,22 @@ public class CpuByLpar
 	
 	    LocalDateTime bucketStart(LocalDateTime smfDateTime)
 	    {
-	        switch (this)
+	        return switch (this)
 	        {
-	            case MONTH:
-	                return LocalDateTime.of(YearMonth.from(smfDateTime).atDay(1), LocalTime.MIDNIGHT);
-	            case DAY:
-	                return smfDateTime.truncatedTo(ChronoUnit.DAYS);
-	            case HOUR:
-	                return smfDateTime.truncatedTo(ChronoUnit.HOURS);
-	            default:
-	                throw new IllegalStateException();
-	        }
+	            case MONTH -> LocalDateTime.of(YearMonth.from(smfDateTime).atDay(1), LocalTime.MIDNIGHT);
+	            case DAY -> smfDateTime.truncatedTo(ChronoUnit.DAYS);
+	            case HOUR -> smfDateTime.truncatedTo(ChronoUnit.HOURS);
+	        };
 	    }
 	
 	    String periodHeading(LocalDateTime bucketStart)
 	    {
-	        switch (this)
+	        return switch (this)
 	        {
-	            case MONTH:
-	                return YearMonth.from(bucketStart).toString();
-	            case DAY:
-	                return bucketStart.toLocalDate().toString();
-	            case HOUR:
-	                return bucketStart.toString().replace('T', ' ');
-	            default:
-	                throw new IllegalStateException();
-	        }
+	            case MONTH -> YearMonth.from(bucketStart).toString();
+	            case DAY -> bucketStart.toLocalDate().toString();
+	            case HOUR -> bucketStart.toString().replace('T', ' ');
+	        };
 	    }
 	}
 

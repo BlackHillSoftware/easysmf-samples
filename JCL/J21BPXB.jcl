@@ -18,7 +18,7 @@
 // SET FILE='com/smfreports/RecordCount.java'
 //*
 //* EasySMF directory
-// SET EZSMFDIR='./easysmf-je-3.0.0'
+// SET EZSMFDIR='./easysmf-je-3.1.1'
 //*
 //* Location of Java:
 // SET JAVA='/usr/lpp/java/J21.0_64'

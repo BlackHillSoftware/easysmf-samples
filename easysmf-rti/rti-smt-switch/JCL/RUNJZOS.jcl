@@ -16,11 +16,11 @@
 // SET JAR=''
 //*
 //*SET CLASS='-jar'
-//*SET JARDIR='./easysmf-je-3.0.0/samples/jar/'
+//*SET JARDIR='./easysmf-je-3.1.1/samples/jar/'
 //*SET JAR='easysmf-rti-smt-switch-1.0.0.jar'
 //*
 //* EasySMF directory:
-// SET EZSMFDIR='./easysmf-je-3.0.0'
+// SET EZSMFDIR='./easysmf-je-3.1.1'
 //*
 //* Location of JZOS batch launcher module JVMLDM21:
 // SET JZOSLIB=JZOS.LINKLIBE

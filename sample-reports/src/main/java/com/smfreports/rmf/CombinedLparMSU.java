@@ -27,13 +27,13 @@ import com.blackhillsoftware.smf.summary.Top;
  * To avoid the complexity of parsing command line arguments, various values
  * used by the program are hard coded at the start of the program.
  * 
- * The program is designed to be run under Java 11+ using the single file source
+ * The program is designed to be run under Java 17+ using the single file source
  * code feature i.e. without a separate compile step. The list of systems etc.
  * can simply be changed in the source code before running the program.
  * 
  * To run the program as a single file source code:
  * 
- * $ export CLASSPATH='/home/andrew/easysmf-je-3.0.0/jar/*'
+ * $ export CLASSPATH='/home/andrew/easysmf-je-3.1.1/jar/*'
  * $ java CombinedLparMSU.java <inputfile1> [inputfile2 ...]
  *
  */

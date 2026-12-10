@@ -11,6 +11,8 @@ Documentation for EasySMF-RTI can be found here: [EasySMF-RTI Javadoc](https://s
 These samples demonstrate various ways to use EasySMF-RTI to read and process
 real time SMF data.
 
+These projects, including the HTTP servlet, require Java 21 or later.
+
 ## rti-simple
 
 [rti-simple](./rti-simple) is a simple demonstration of the core functions of the 

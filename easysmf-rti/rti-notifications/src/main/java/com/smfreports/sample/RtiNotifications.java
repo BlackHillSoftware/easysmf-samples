@@ -213,51 +213,22 @@ public class RtiNotifications
      * <p>
      * The JobKey is used as the key in the HashMap to relate 
      * subtype 4 and subtype 5 records.
-     * It needs correctly implemented hashCode and equals methods
-     * for use as a hash key. Eclipse will generate them form the
-     * fields in the class.  
      */
-    private static class JobKey
+    private record JobKey(
+            String system,
+            String jobname,
+            String jobnumber,
+            long readtime,
+            int readdate)
     {
-        String system;
-        String jobname;
-        String jobnumber;
-        long readtime;
-        int readdate;
-
-        /**
-         * Create a new key from a type 30 record
-         * @param r30 the type 30 record
-         */
         JobKey(Smf30Record r30)
         {
-            system = r30.system();
-            jobname = r30.identificationSection().smf30jbn();
-            jobnumber = r30.identificationSection().smf30jnm();
-            readtime = r30.identificationSection().smf30rstRawValue();
-            readdate = r30.identificationSection().smf30rsdRawValue();
-        }
-
-        // hashCode and equals generated using Eclipse
-        @Override
-        public int hashCode() {
-            return Objects.hash(jobname, jobnumber, readdate, readtime, system);
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj)
-                return true;
-            if (obj == null)
-                return false;
-            if (getClass() != obj.getClass())
-                return false;
-            JobKey other = (JobKey) obj;
-            return Objects.equals(jobname, other.jobname) 
-                    && Objects.equals(jobnumber, other.jobnumber)
-                    && readdate == other.readdate 
-                    && readtime == other.readtime 
-                    && Objects.equals(system, other.system);
+            this(
+                    r30.system(),
+                    r30.identificationSection().smf30jbn(),
+                    r30.identificationSection().smf30jnm(),
+                    r30.identificationSection().smf30rstRawValue(),
+                    r30.identificationSection().smf30rsdRawValue());
         }
     }
 }

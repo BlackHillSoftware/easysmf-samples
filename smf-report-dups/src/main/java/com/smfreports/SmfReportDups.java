@@ -7,7 +7,6 @@ import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
-import java.util.stream.Collectors;
 
 import com.blackhillsoftware.smf.SmfRecord;
 import com.blackhillsoftware.smf.SmfRecordReader;
@@ -124,7 +123,7 @@ public class SmfReportDups
         // get a list of all systems
         List<String> systems = bySystemByMinute.keySet().stream()
                 .sorted()
-                .collect(Collectors.toList());
+                .toList();
         
         for (String system : systems)
         {
@@ -141,7 +140,7 @@ public class SmfReportDups
                 byMinute.values().stream()
                     .filter(entry -> entry.dupPercent() >= 100)
                     .sorted(Comparator.comparing(RecordStats::getMinute))
-                    .collect(Collectors.toList());
+                    .toList();
                         
             // We don't want to report duplicates for every record type when 
             // we report duplicates by system
@@ -160,7 +159,7 @@ public class SmfReportDups
                     .filter(entry -> entry.dupPercent() >= 100)
                     .sorted(Comparator.comparing(RecordStats::getMinute)
                             .thenComparing(RecordStats::getRecordtype))
-                    .collect(Collectors.toList());
+                    .toList();
             
             // Write reports.
             
