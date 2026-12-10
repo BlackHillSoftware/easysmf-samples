@@ -27,7 +27,7 @@
 		<maven-dependency-plugin.version>3.6.0</maven-dependency-plugin.version>
 
 		<!-- Dependency versions -->
-		<easysmf-je.version>3.0.1</easysmf-je.version>
+		<easysmf-je.version>3.1.1</easysmf-je.version>
 		<commons-math3.version>3.6.1</commons-math3.version>
 		<easysmf-json.version>1.4.6</easysmf-json.version>
 	</properties>

@@ -82,8 +82,13 @@ Minimal EasySMF:JE project: [easysmf-skeleton](easysmf-skeleton).
 
 | Description | Source |
 |-------------|--------|
-| zERT detail records (subtype 11) to JSON. | [ZertToJson.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertToJson.java) |
+| Convert zERT detail records (subtype 11) to JSON. | [ZertDetailToJson.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertDetailToJson.java) |
+| Convert zERT summary records (subtype 12) to JSON. | [ZertSummaryToJson.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertSummaryToJson.java) |
 | List certificates used, certificate expiry date and the last time each certificate was used by job name from zERT detail records. | [ZertCertificatesByJobname.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertCertificatesByJobname.java) |
+| Summarize TLS key information from zERT summary records. Shows TLS cipher suite, key types and lengths and handshake methods. Use `--lookup` to show resolved server hostnames (can be slow). Use `--csv` to write CSV format output. | [ZertTlsKeyUsage.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertTlsKeyUsage.java) |
+| Summarize SSH server and client key information from zERT summary records. Use `--lookup` to show resolved server hostnames (can be slow). Use `--csv` to write CSV format output. | [ZertSshKeyUsage.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertSshKeyUsage.java) |
+| Summarize IKE and IPsec key information from zERT summary records. Use `--lookup` to show resolved hostnames (can be slow). Use `--csv` to write output in CSV format. | [ZertIpsecKeyUsage.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertIpsecKeyUsage.java) |
+| List endpoints and jobs for connections with no recognized cryptographic protection in zERT summary records. Use `--lookup` to show resolved hostnames (can be slow). Use `--csv` to write output in CSV format. | [ZertNoRecognizedSecurity.java](sample-reports/src/main/java/com/smfreports/tcpip/ZertNoRecognizedSecurity.java) |
 
 ---
 
