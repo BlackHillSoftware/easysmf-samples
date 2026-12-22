@@ -5,6 +5,7 @@ import java.io.*;
 import com.blackhillsoftware.json.EasySmfGsonBuilder;
 import com.blackhillsoftware.smf.*;
 import com.blackhillsoftware.smf.smf119.*;
+import com.blackhillsoftware.smf.smf119.zert.*;
 import com.google.gson.Gson;
 
 public class ZertDetailToJson 

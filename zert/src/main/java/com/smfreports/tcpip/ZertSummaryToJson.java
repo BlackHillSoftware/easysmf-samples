@@ -5,12 +5,12 @@ import java.io.IOException;
 import com.blackhillsoftware.json.EasySmfGsonBuilder;
 import com.blackhillsoftware.smf.SmfRecordReader;
 import com.blackhillsoftware.smf.smf119.Smf119Record;
-import com.blackhillsoftware.smf.smf119.ZertSummaryIPSecSection;
-import com.blackhillsoftware.smf.smf119.ZertSummaryTLSSection;
+import com.blackhillsoftware.smf.smf119.zert.ZertSummaryIPSecSection;
+import com.blackhillsoftware.smf.smf119.zert.ZertSummaryTLSSection;
 import com.google.gson.Gson;
 
-import static com.blackhillsoftware.smf.smf119.ZertSummaryCommonSection.SMF119SS_S2Len_V2;
-import static com.blackhillsoftware.smf.smf119.ZertSummaryCommonSection.SMF119SS_S4Len_V2;
+import static com.blackhillsoftware.smf.smf119.zert.ZertSummaryCommonSection.SMF119SS_S2Len_V2;
+import static com.blackhillsoftware.smf.smf119.zert.ZertSummaryCommonSection.SMF119SS_S4Len_V2;
 
 public class ZertSummaryToJson
 {

@@ -29,7 +29,7 @@
 #
 
 # Directory containing EasySMF:
-export EASYSMFLOCATION="/home/<userid>/java/easysmf-je-3.1.1"
+export EASYSMFLOCATION="/home/<userid>/java/easysmf-je-3.2.0"
 
 # File containing EasySMF Key:
 export EASYSMFKEY="/home/<userid>/easysmfkey.txt"
