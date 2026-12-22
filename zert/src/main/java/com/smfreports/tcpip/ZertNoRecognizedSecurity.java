@@ -16,7 +16,7 @@ import java.util.function.Function;
 
 import com.blackhillsoftware.smf.SmfRecordReader;
 import com.blackhillsoftware.smf.smf119.Smf119Record;
-import com.blackhillsoftware.smf.smf119.ZertSummaryCommonSection;
+import com.blackhillsoftware.smf.smf119.zert.ZertSummaryCommonSection;
 import com.blackhillsoftware.smf.smf119.zert.IPProtocol;
 
 /**

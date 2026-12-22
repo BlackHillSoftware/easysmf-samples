@@ -17,14 +17,14 @@ import java.util.function.IntFunction;
 
 import com.blackhillsoftware.smf.SmfRecordReader;
 import com.blackhillsoftware.smf.smf119.Smf119Record;
-import com.blackhillsoftware.smf.smf119.ZertSummaryCommonSection;
-import com.blackhillsoftware.smf.smf119.ZertSummaryTLSSection;
+import com.blackhillsoftware.smf.smf119.zert.ZertSummaryCommonSection;
+import com.blackhillsoftware.smf.smf119.zert.ZertSummaryTLSSection;
 import com.blackhillsoftware.smf.smf119.zert.KeyType;
 import com.blackhillsoftware.smf.smf119.zert.SignatureMethod;
 import com.blackhillsoftware.smf.smf119.zert.Source;
 import com.blackhillsoftware.smf.smf119.zert.TLSKexAlgorithm;
 import com.blackhillsoftware.smf.smf119.zert.TLSNegotiatedkeyShare;
-import com.blackhillsoftware.smf.smf119.zert.TLSProtocolVersion;
+import com.blackhillsoftware.smf.smf119.values.TLSProtocolVersion;
 
 /**
  * Inventory negotiated TLS attributes from zERT summary records (SMF 119 subtype 12).

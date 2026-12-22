@@ -17,8 +17,8 @@ import java.util.function.IntFunction;
 
 import com.blackhillsoftware.smf.SmfRecordReader;
 import com.blackhillsoftware.smf.smf119.Smf119Record;
-import com.blackhillsoftware.smf.smf119.ZertSummaryCommonSection;
-import com.blackhillsoftware.smf.smf119.ZertSummaryIPSecSection;
+import com.blackhillsoftware.smf.smf119.zert.ZertSummaryCommonSection;
+import com.blackhillsoftware.smf.smf119.zert.ZertSummaryIPSecSection;
 import com.blackhillsoftware.smf.smf119.zert.EncryptionAlgorithm;
 import com.blackhillsoftware.smf.smf119.zert.IPSecAuthMethod;
 import com.blackhillsoftware.smf.smf119.zert.IPSecAuthProto;
